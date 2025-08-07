@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organizador de Viagem</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+    }
+    label, input, textarea {
+      display: block;
+      margin: 10px 0;
+      width: 100%;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+    }
+    #roteiros {
+      margin-top: 20px;
+    }
+    .roteiro {
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Roteiro de Viagem</h1>
+  <label for="dia">Dia:</label>
+  <input type="text" id="dia" placeholder="Ex: 1º dia">
+
+  <label for="local">Local:</label>
+  <input type="text" id="local" placeholder="Ex: Cristo Redentor">
+
+  <label for="custo">Custo estimado (R$):</label>
+  <input type="number" id="custo" placeholder="Ex: 150">
+
+  <label for="observacoes">Observações:</label>
+  <textarea id="observacoes" placeholder="Ex: Ingresso incluso, levar água"></textarea>
+
+  <button onclick="adicionarRoteiro()">Adicionar ao Roteiro</button>
+
+  <div id="roteiros"></div>
+
+  <script>
+    function adicionarRoteiro() {
+      const dia = document.getElementById('dia').value;
+      const local = document.getElementById('local').value;
+      const custo = document.getElementById('custo').value;
+      const observacoes = document.getElementById('observacoes').value;
+
+      if (!dia || !local || !custo) {
+        alert("Preencha os campos obrigatórios: dia, local e custo.");
+        return;
+      }
+
+      const div = document.createElement('div');
+      div.className = 'roteiro';
+      div.innerHTML = `<strong>${dia}</strong><br>
+                       Local: ${local}<br>
+                       Custo: R$ ${parseFloat(custo).toFixed(2)}<br>
+                       Observações: ${observacoes}`;
+
+      document.getElementById('roteiros').appendChild(div);
+
+      document.getElementById('dia').value = "";
+      document.getElementById('local').value = "";
+      document.getElementById('custo').value = "";
+      document.getElementById('observacoes').value = "";
+    }
+  </script>
+</body>
+</html>
